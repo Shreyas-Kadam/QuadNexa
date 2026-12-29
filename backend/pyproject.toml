@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hackfusion-backend"
+version = "0.1.0"
+description = "Agentic AI-Powered Grievance Redressal Ecosystem Backend"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.14.0",
+    "asyncpg>=0.30.0",
+    "fastapi>=0.115.0",
+    "google-genai>=1.0.0",
+    "groq>=0.15.0",
+    "httpx>=0.28.0",
+    "imagehash>=4.3.1",
+    "langchain-core>=0.3.0",
+    "langfuse>=2.50.0",
+    "langgraph>=0.2.60",
+    "langgraph-checkpoint-postgres>=2.0.10",
+    "numpy>=2.0.0",
+    "openai>=1.60.0",
+    "opencv-python-headless>=4.10.0",
+    "pgvector>=0.3.6",
+    "phonenumbers>=8.13.0",
+    "pillow>=11.0.0",
+    "psycopg[binary,pool]>=3.2.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "pyjwt[crypto]>=2.10.0",
+    "python-dotenv>=1.0.1",
+    "python-multipart>=0.0.20",
+    "python-socketio>=5.12.0",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "supabase>=2.11.0",
+    "uvicorn[standard]>=0.34.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.9.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
